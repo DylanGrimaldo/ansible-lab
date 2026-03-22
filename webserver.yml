@@ -1,0 +1,13 @@
+- name: Instalar Apache
+  hosts: localhost
+  become: yes
+  tasks:
+    - name: Instalar httpd
+      yum:
+        name: httpd
+        state: present
+
+    - name: Iniciar servicio
+      service:
+        name: httpd
+        state: started
